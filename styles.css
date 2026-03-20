@@ -1,0 +1,297 @@
+:root{
+  --bg0:#0b1220;
+  --bg1:#0e1a33;
+  --card:#0f1b34cc;
+  --text:#e8eefc;
+  --muted:#a9b6d3;
+  --border: rgba(255,255,255,.10);
+  --shadow: 0 18px 60px rgba(0,0,0,.45);
+  --accent:#5dd6ff;
+  --accent2:#7c5cff;
+  --danger:#ff5d7a;
+  --radius:16px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 20% -10%, rgba(93,214,255,.25), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(124,92,255,.22), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+.topbar{
+  position: sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:18px 18px 14px;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  background: rgba(11,18,32,.65);
+}
+
+.brand{ min-width: 220px; }
+.title{
+  margin:0;
+  font-size:18px;
+  letter-spacing:.2px;
+}
+.subtitle{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  cursor:pointer;
+  user-select:none;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  font-size:14px;
+  font-weight:600;
+}
+.btn:hover{ transform: translateY(-1px); border-color: rgba(93,214,255,.35); background: rgba(255,255,255,.09); }
+.btn:active{ transform: translateY(0); }
+.btn:focus-visible{
+  outline: 2px solid rgba(93,214,255,.55);
+  outline-offset:2px;
+}
+
+.btn-ghost{
+  background: rgba(255,255,255,.04);
+}
+
+.btn-danger{
+  border-color: rgba(255,93,122,.35);
+  color: #ffd1db;
+}
+
+.hidden{ display:none; }
+
+/* Layout */
+.content{
+  width:min(1120px, calc(100% - 36px));
+  margin: 22px auto 60px;
+}
+
+.notice{
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255,255,255,.05);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Grid */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.card{
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.05);
+  overflow:hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,.18);
+}
+
+.thumb{
+  width:100%;
+  aspect-ratio: 1 / 1;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  background: transparent;
+  display:block;
+  position:relative;
+}
+
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  filter: saturate(1.05) contrast(1.02);
+  transform: scale(1.001);
+  transition: transform .2s ease;
+}
+
+.thumb:hover img{ transform: scale(1.04); }
+
+.thumb::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.35));
+  opacity:0;
+  transition: opacity .2s ease;
+}
+.thumb:hover::after{ opacity:1; }
+
+.card-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 10px 12px;
+}
+
+.card-name{
+  min-width:0;
+  color: var(--text);
+  font-size:13px;
+  font-weight:650;
+  white-space: nowrap;
+  overflow:hidden;
+  text-overflow: ellipsis;
+}
+
+.deleteBtn{
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color:#ffd3dc;
+  border-radius: 12px;
+  padding:7px 10px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:12px;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.deleteBtn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(255,93,122,.5);
+  background: rgba(255,93,122,.12);
+}
+.deleteBtn:active{ transform: translateY(0); }
+.deleteBtn:focus-visible{
+  outline: 2px solid rgba(255,93,122,.5);
+  outline-offset:2px;
+}
+
+.empty{
+  display:none;
+  margin: 42px auto 10px;
+  width:min(560px, 100%);
+  padding: 18px 16px;
+  text-align:center;
+  border-radius: var(--radius);
+  border: 1px dashed rgba(255,255,255,.18);
+  background: rgba(255,255,255,.03);
+  color: var(--muted);
+  line-height:1.6;
+}
+
+.empty.show{ display:block; }
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  z-index: 50;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(8px);
+  padding: 18px;
+}
+.modal.show{ display:flex; }
+
+.modal-body{
+  margin:auto;
+  max-width: 1100px;
+  width:100%;
+  height: min(78vh, 760px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-body img{
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.modal-caption{
+  position:absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  max-width: min(980px, 100%);
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15,27,52,.78);
+  color: var(--text);
+  font-size: 13px;
+  text-align:center;
+}
+
+.modal-hint{
+  position:absolute;
+  top: 18px;
+  right: 18px;
+  color: rgba(232,238,252,.75);
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(15,27,52,.55);
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+.modal-close{
+  position:absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(15,27,52,.6);
+  color: var(--text);
+  cursor:pointer;
+  font-size: 22px;
+  line-height: 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.modal-close:hover{ border-color: rgba(93,214,255,.45); }
+.modal-close:focus-visible{
+  outline: 2px solid rgba(93,214,255,.55);
+  outline-offset:2px;
+}
+

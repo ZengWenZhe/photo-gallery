@@ -1,0 +1,13 @@
+# Demo screenshots
+demo_*.png
+final_style.png
+
+# macOS
+.DS_Store
+
+# Node modules (if added later)
+node_modules/
+
+# IDE
+.vscode/
+.idea/

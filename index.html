@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>本地照片展示</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="title">本地照片展示</h1>
+        <p class="subtitle">上传并预览本地图片（保存到浏览器 localStorage）</p>
+      </div>
+      <div class="controls">
+        <label class="btn" for="fileInput" role="button" tabindex="0">
+          <span>上传图片</span>
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        </label>
+        <button id="clearBtn" class="btn btn-ghost" type="button">清空</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="notice" id="storageNotice">
+        <p>
+          说明：浏览器会限制 `localStorage` 容量。图片越大越容易写入失败。建议上传少量且适度大小的图片。
+        </p>
+      </section>
+
+      <div id="gallery" class="grid" aria-live="polite"></div>
+
+      <div class="empty" id="emptyState" role="status">
+        还没有图片。点击「上传图片」选择本地照片即可展示。
+      </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <button id="modalClose" class="modal-close" type="button" aria-label="关闭预览">×</button>
+      <div class="modal-body">
+        <img id="modalImg" alt="" />
+      </div>
+      <div class="modal-caption" id="modalCaption"></div>
+      <div class="modal-hint">←/→ 切换，Esc 关闭</div>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
